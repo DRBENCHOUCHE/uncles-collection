@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Uncles Collection</title>
+<meta name="description" content="Confidential family file. Payment required by Monday, 19 July.">
+<meta property="og:title" content="CONFIDENTIAL FAMILY FILE">
+<meta property="og:description" content="I need my money by Monday. 19 July.">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Special+Elite&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/animations.css">
+</head>
+<body data-view="home">
+
+<!-- Shared lighting for the drawn still-life pieces -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c2c2c"/><stop offset=".62" stop-color="#121212"/><stop offset="1" stop-color="#040404"/></linearGradient>
+    <radialGradient id="gs" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffffff" stop-opacity=".22"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="gsh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".9"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+    <linearGradient id="go" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f4f4"/><stop offset=".45" stop-color="#a9a9a9"/><stop offset="1" stop-color="#363636"/></linearGradient>
+    <linearGradient id="gm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d2d2d2"/><stop offset="1" stop-color="#555"/></linearGradient>
+    <linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c7c7c"/><stop offset=".5" stop-color="#2a2a2a"/><stop offset="1" stop-color="#0c0c0c"/></linearGradient>
+  </defs>
+</svg>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div id="curtain" class="curtain" aria-hidden="true"></div>
+
+<header class="topbar">
+  <button id="homeBtn" class="chip" type="button" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+    <span>Home</span>
+  </button>
+  <span class="brand">The Uncles Collection</span>
+  <button id="soundBtn" class="chip" type="button" aria-pressed="true" aria-label="Sound">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="wave" d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="1.8"/><path class="mute" d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="1.8"/></svg>
+    <span id="soundTxt">Sound on</span>
+  </button>
+</header>
+
+<main>
+  <!-- 1. THE TWO BROTHERS -->
+  <section id="home" class="view view--home is-active" aria-label="The two brothers">
+    <button class="brother brother--left" type="button" data-brother="abdelraouf">
+      <div class="portrait" data-key="abdelraouf"></div>
+      <div class="brother__label">
+        <span class="brother__name">Abdelraouf</span>
+        <span class="brother__cta">— Open your file</span>
+      </div>
+    </button>
+    <div class="divider" aria-hidden="true"></div>
+    <button class="brother brother--right" type="button" data-brother="riyad">
+      <div class="portrait" data-key="riyad"></div>
+      <div class="brother__label">
+        <span class="brother__name">Riyad</span>
+        <span class="brother__cta">— Open your file</span>
+      </div>
+    </button>
+
+    <div class="smoke" aria-hidden="true"><i></i><i></i><i></i></div>
+
+    <div class="tagline">
+      <span class="tagline__pre">A family production</span>
+      <h1>Two brothers.<br>One big responsibility.</h1>
+    </div>
+
+    <button id="sealBtn" class="seal" type="button" data-brother="both" aria-label="I need my money by Monday, 19 July — open the joint file">
+      <svg class="seal__ring" viewBox="0 0 200 200" aria-hidden="true">
+        <defs><path id="ringPath" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+        <text><textPath href="#ringPath">I NEED MY MONEY BY MONDAY • I NEED MY MONEY BY MONDAY • </textPath></text>
+      </svg>
+      <span class="seal__core">
+        <span class="seal__small">Deadline</span>
+        <span class="seal__big">Monday</span>
+        <span class="seal__date">19 July</span>
+      </span>
+    </button>
+  </section>
+
+  <!-- 2. THE PERSONAL FILE -->
+  <section id="file" class="view view--file" aria-label="Confidential family file">
+    <article class="file" id="fileCard">
+      <div class="file__photos" id="filePhotos"></div>
+      <p class="file__ref" id="fileRef">File Nº 0719</p>
+      <h2 class="file__head">Confidential<br>family file</h2>
+      <div class="file__lines" id="fileLines" aria-live="polite"></div>
+      <div class="file__stamp" aria-hidden="true">Payment<br>required</div>
+      <p class="file__skip" id="fileSkip">Tap the file to skip</p>
+      <button id="settleBtn" class="btn-big" type="button">Settle your debt now.</button>
+    </article>
+  </section>
+
+  <!-- 3. THE REVEAL -->
+  <section id="reveal" class="view view--reveal" aria-label="The reveal">
+    <div class="countdown" id="countdown" aria-hidden="true">
+      <div class="leader">
+        <svg viewBox="0 0 200 200">
+          <circle cx="100" cy="100" r="92" fill="none" stroke="#bdbdbd" stroke-width="1.5"/>
+          <circle cx="100" cy="100" r="74" fill="none" stroke="#bdbdbd" stroke-width="1"/>
+          <path d="M100 0v200M0 100h200" stroke="#bdbdbd" stroke-width=".8" opacity=".6"/>
+          <g class="leader__sweep"><path d="M100 100 L100 8 A92 92 0 0 1 188 72 Z" fill="#ffffff" opacity=".14"/></g>
+        </svg>
+        <span class="cd-num" id="cdNum">3</span>
+      </div>
+    </div>
+
+    <div class="seq" id="seq" aria-live="polite">
+      <p class="seq__a">You have been waiting…</p>
+      <p class="seq__b">But now…</p>
+      <p class="seq__c">I need my money<br>by Monday!<small>19 July</small></p>
+    </div>
+
+    <div class="reveal-main" id="revealMain">
+      <p class="kicker rv" style="--d:0">Congratulations!</p>
+      <h2 class="rv" style="--d:1">You're going to be<br>an uncle!</h2>
+      <p class="personal rv" id="personalLine" style="--d:2"></p>
+
+      <figure class="ultra rv" style="--d:3">
+        <div class="ultra__frame" id="ultraFrame">
+          <div class="ultra__ph" id="ultraPh">
+            <span>Exhibit 01</span>
+            <strong>Classified</strong>
+            <em>Échographie à placer :<br>assets/baby/ultrasound.jpg</em>
+          </div>
+        </div>
+        <figcaption>Exhibit 01 — The new family member</figcaption>
+      </figure>
+
+      <p class="coming rv" style="--d:4">One new family member is coming.</p>
+      <p class="not-yet rv" style="--d:5"><span>Payment accepted?</span> <b>Not yet!</b></p>
+
+      <div class="trio">
+        <div class="rv" style="--d:6"><b>9</b><span>Months of preparation.</span></div>
+        <div class="rv" style="--d:7"><b>18</b><span>Years of responsibility.</span></div>
+        <div class="rv" style="--d:8"><b>∞</b><span>A lifetime of love.</span></div>
+      </div>
+
+      <div class="deadline rv" style="--d:9">
+        <span>Time left to pay</span>
+        <b id="daysLeft">—</b>
+        <span>Monday, 19 July</span>
+      </div>
+
+      <p class="final rv" style="--d:10">I need my money<br>by Monday!</p>
+
+      <div class="actions rv" style="--d:11">
+        <button id="otherBtn" class="chip chip--lg" type="button">Open the other file</button>
+        <button id="backBtn" class="chip chip--lg" type="button">Back to the brothers</button>
+      </div>
+    </div>
+
+    <footer class="sign">
+      <p class="sign__line">Brothers forever. Uncles forever.</p>
+      <button id="footHome" class="chip" type="button">Back to the brothers</button>
+    </footer>
+  </section>
+</main>
+
+<script src="js/effects.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

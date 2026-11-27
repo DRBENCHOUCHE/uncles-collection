@@ -1,0 +1,46 @@
+/* ---------- keyframes ---------- */
+@keyframes slideL{from{opacity:0;transform:translateX(-100%)}to{opacity:1;transform:none}}
+@keyframes slideR{from{opacity:0;transform:translateX(100%)}to{opacity:1;transform:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes lineGrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes sealIn{0%{opacity:0;transform:translate(-50%,-50%) scale(.6) rotate(-25deg)}70%{opacity:1;transform:translate(-50%,-50%) scale(1.06) rotate(3deg)}100%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-6%,4%)}40%{transform:translate(5%,-7%)}60%{transform:translate(-3%,9%)}80%{transform:translate(8%,2%)}100%{transform:translate(0,0)}}
+@keyframes drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(8vmax,-6vmax,0)}}
+@keyframes drift2{from{transform:translate3d(0,0,0)}to{transform:translate3d(-10vmax,-4vmax,0)}}
+@keyframes flicker{0%,100%{opacity:1}47%{opacity:1}48%{opacity:.86}49%{opacity:1}73%{opacity:.93}74%{opacity:1}}
+@keyframes caret{50%{opacity:0}}
+@keyframes stamp{0%{opacity:0;transform:rotate(-14deg) scale(2.6)}100%{opacity:.9;transform:rotate(-14deg) scale(1)}}
+@keyframes pulseNum{0%{transform:scale(1.25);opacity:0}25%{opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes shake{0%,100%{transform:none}15%{transform:translate(-6px,3px)}30%{transform:translate(5px,-4px)}45%{transform:translate(-4px,-2px)}60%{transform:translate(3px,4px)}75%{transform:translate(-2px,1px)}}
+@keyframes yours{0%,100%{opacity:.6}50%{opacity:1}}
+@keyframes breathe{0%,100%{box-shadow:0 0 0 7px rgba(0,0,0,.65),0 0 0 8px rgba(220,220,220,.28),0 24px 70px #000}50%{box-shadow:0 0 0 7px rgba(0,0,0,.65),0 0 0 8px rgba(255,255,255,.6),0 24px 70px #000}}
+
+/* ---------- ambient motion ---------- */
+.grain{animation:grain .9s steps(5) infinite}
+.smoke i:nth-child(1){animation:drift 26s ease-in-out infinite alternate}
+.smoke i:nth-child(2){animation:drift2 32s ease-in-out infinite alternate}
+.smoke i:nth-child(3){animation:drift 40s ease-in-out infinite alternate-reverse}
+.view--home .brother{animation:flicker 7s linear infinite}
+.view--home .brother--right{animation-delay:-3.1s}
+.seal__ring{animation:spin 38s linear infinite}
+.leader__sweep{transform-origin:100px 100px;animation:spin 1s linear infinite}
+.countdown.pulse .cd-num{animation:pulseNum .5s ease-out}
+.seq.shake .seq__c{animation:fadeUp 1s ease forwards,shake .5s ease .05s}
+
+/* ---------- opening sequence ---------- */
+.view--home.go .brother--left .portrait{animation:slideL 1.5s cubic-bezier(.2,.75,.1,1) .1s both}
+.view--home.go .brother--right .portrait{animation:slideR 1.5s cubic-bezier(.2,.75,.1,1) .35s both}
+.view--home.go .divider{animation:lineGrow 1.1s ease 1.3s both}
+.view--home.go .brother--left .brother__label{animation:fadeUp 1s ease 1.7s both}
+.view--home.go .brother--right .brother__label{animation:fadeUp 1s ease 1.95s both}
+.view--home.go .tagline{animation:fadeIn 1.3s ease 2.2s both}
+.view--home.go .seal{animation:sealIn 1.1s cubic-bezier(.2,.8,.3,1) 2.8s both,breathe 3.2s ease-in-out 4.2s infinite}
+.brother.is-yours .brother__cta{animation:yours 1.6s ease-in-out infinite}
+
+@media (prefers-reduced-motion:reduce){
+  .grain,.smoke i,.view--home .brother,.seal__ring,.leader__sweep{animation:none!important}
+  .view--home.go .portrait,.view--home.go .divider,.view--home.go .brother__label,.view--home.go .tagline,.view--home.go .seal{animation-duration:.01s!important;animation-delay:0s!important}
+  .reveal-main.on .rv,.seq p.on{animation-duration:.3s!important;animation-delay:0s!important}
+}
