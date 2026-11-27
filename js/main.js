@@ -10,12 +10,12 @@
   const DEADLINE_TXT = 'MONDAY, 19 JULY';
   const ULTRASOUND = 'assets/baby/ultrasound.jpg';
   const PEOPLE = {
-    abdelraouf: { name: 'ABDELRAOUF', photo: 'assets/brothers/abdelraouf.jpg', side: 'l', ref: 'A',
-                  line: 'ABDELRAOUF, YOU HAVE BEEN PROMOTED TO UNCLE. AGAIN.', other: 'riyad' },
-    riyad:      { name: 'RIYAD', photo: 'assets/brothers/riyad.jpg', side: 'r', ref: 'R',
-                  line: 'RIYAD, YOUR UNCLE DUTIES START NOW. TWICE AS MANY.', other: 'abdelraouf' },
-    both:       { name: 'RIYAD & ABDELRAOUF', side: 'c', ref: 'RA',
-                  line: 'RIYAD & ABDELRAOUF, YOU HAVE BOTH BEEN PROMOTED TO UNCLE. FOR THE SECOND TIME.', other: null }
+    abderraouf: { name: 'ABDERRAOUF', photo: 'assets/brothers/abderraouf.jpg', side: 'l', ref: 'A',
+                  line: 'ABDERRAOUF, YOU HAVE BEEN PROMOTED TO UNCLE. AGAIN.', other: 'riad' },
+    riad:      { name: 'RIAD', photo: 'assets/brothers/riad.jpg', side: 'r', ref: 'R',
+                  line: 'RIAD, YOUR UNCLE DUTIES START NOW. TWICE AS MANY.', other: 'abderraouf' },
+    both:       { name: 'RIAD & ABDERRAOUF', side: 'c', ref: 'RA',
+                  line: 'RIAD & ABDERRAOUF, YOU HAVE BOTH BEEN PROMOTED TO UNCLE. FOR THE SECOND TIME.', other: null }
   };
   /* =============================================================== */
 
@@ -76,7 +76,9 @@
   Promise.all($$('#home .portrait').map(el => paintPortrait(el, el.dataset.key))).then(() => {
     setTimeout(() => views.home.classList.add('go'), reduce ? 0 : 450);
   });
-  const hash = location.hash.replace('#', '').toLowerCase();
+  const ALIAS = { riyad: 'riad', abdelraouf: 'abderraouf' };
+  let hash = location.hash.replace('#', '').toLowerCase();
+  hash = ALIAS[hash] || hash;
   if (PEOPLE[hash] && hash !== 'both') {
     const b = $(`.brother[data-brother="${hash}"]`);
     if (b) { b.classList.add('is-yours'); $('.brother__cta', b).textContent = '— This file is yours'; }
@@ -110,7 +112,7 @@
   async function renderFile(key) {
     const box = $('#filePhotos');
     box.innerHTML = '';
-    const keys = key === 'both' ? ['abdelraouf', 'riyad'] : [key];
+    const keys = key === 'both' ? ['abderraouf', 'riad'] : [key];
     for (const k of keys) {
       const pol = document.createElement('div'); pol.className = 'polaroid';
       const pt = document.createElement('div'); pt.className = 'portrait';
