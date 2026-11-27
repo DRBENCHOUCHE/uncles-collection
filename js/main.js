@@ -11,11 +11,11 @@
   const ULTRASOUND = 'assets/baby/ultrasound.jpg';
   const PEOPLE = {
     abdelraouf: { name: 'ABDELRAOUF', photo: 'assets/brothers/abdelraouf.jpg', side: 'l', ref: 'A',
-                  line: 'ABDELRAOUF, YOU HAVE BEEN PROMOTED TO UNCLE.', other: 'riyad' },
+                  line: 'ABDELRAOUF, YOU HAVE BEEN PROMOTED TO UNCLE. AGAIN.', other: 'riyad' },
     riyad:      { name: 'RIYAD', photo: 'assets/brothers/riyad.jpg', side: 'r', ref: 'R',
-                  line: 'RIYAD, YOUR UNCLE DUTIES START NOW.', other: 'abdelraouf' },
+                  line: 'RIYAD, YOUR UNCLE DUTIES START NOW. TWICE AS MANY.', other: 'abdelraouf' },
     both:       { name: 'RIYAD & ABDELRAOUF', side: 'c', ref: 'RA',
-                  line: 'RIYAD & ABDELRAOUF, YOU HAVE BOTH BEEN PROMOTED TO UNCLE. DUTIES START NOW.', other: null }
+                  line: 'RIYAD & ABDELRAOUF, YOU HAVE BOTH BEEN PROMOTED TO UNCLE. FOR THE SECOND TIME.', other: null }
   };
   /* =============================================================== */
 
@@ -149,7 +149,8 @@
     await typeLines($('#fileLines'), [
       ['SUBJECT: ', PEOPLE[key].name],
       ['STATUS: ', 'PAYMENT REQUIRED'],
-      ['OUTSTANDING BALANCE: ', 'ONE NEW FAMILY MEMBER'],
+      ['PRIOR RECORD: ', 'ALREADY UNCLE ONCE'],
+      ['OUTSTANDING BALANCE: ', 'ONE MORE FAMILY MEMBER'],
       ['DEADLINE: ', DEADLINE_TXT]
     ], token);
     if (token !== run) return;

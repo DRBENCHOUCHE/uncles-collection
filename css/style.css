@@ -119,7 +119,7 @@ body[data-view="home"] .brand{opacity:0}
 .polaroid .portrait::after,.polaroid .portrait::before{display:none}
 .polaroid span{position:absolute;left:0;right:0;bottom:5px;text-align:center;font:400 10px/1 var(--type);color:#333}
 .polaroid::before{content:"";position:absolute;z-index:3;top:-12px;left:22%;width:14px;height:40px;border:2.5px solid #8c8c8c;border-radius:8px}
-.file__lines{position:relative;min-height:9.5em;font:400 clamp(15px,2.6vw,19px)/1.55 var(--type)}
+.file__lines{position:relative;min-height:11.5em;font:400 clamp(15px,2.6vw,19px)/1.55 var(--type)}
 .fl{margin-bottom:.45em}
 .fl-k{color:#4a4a4a}
 .fl-v{color:#000;font-weight:700}
@@ -157,6 +157,11 @@ body[data-view="home"] .brand{opacity:0}
 .reveal-main.on .rv{animation:fadeUp 1.1s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--d) * .32s)}
 .kicker{font:600 clamp(13px,1.8vw,17px)/1 var(--cond);letter-spacing:.42em;text-transform:uppercase;color:var(--silver)}
 .reveal-main h2{margin-top:18px;font:900 clamp(40px,8vw,108px)/.94 var(--serif);text-transform:uppercase;text-wrap:balance}
+.reveal-main h2 em{font-style:italic;font-weight:700;display:inline-block;padding-bottom:4px;border-bottom:3px solid #fff}
+.x2{display:inline-flex;flex-direction:column;align-items:center;gap:6px;margin-top:26px;padding:14px 26px;border:4px double #e6e6e6;transform:rotate(-3deg)}
+.x2 b{font:900 clamp(30px,5.4vw,56px)/1 var(--serif);text-transform:uppercase}
+.x2 span{font:500 clamp(12px,1.6vw,15px)/1 var(--cond);letter-spacing:.24em;text-transform:uppercase;color:var(--silver)}
+.reveal-main .x2+.personal{display:table;margin-left:auto;margin-right:auto}
 .personal{display:inline-block;margin-top:26px;padding:12px 18px;border:1px solid rgba(255,255,255,.3);font:400 clamp(15px,2.3vw,20px)/1.4 var(--type);color:#fff}
 .ultra{margin:44px auto 0;width:min(580px,100%)}
 .ultra__frame{position:relative;aspect-ratio:4/3;padding:10px;background:#0a0a0a;border:1px solid rgba(255,255,255,.22);box-shadow:0 30px 90px rgba(255,255,255,.05),0 30px 80px #000}
